@@ -13,6 +13,11 @@
 # testing
 /coverage
 
+# playwright
+/playwright-report/
+/test-results/
+/blob-report/
+
 # next.js
 /.next/
 /out/
@@ -23,6 +28,9 @@
 # misc
 .DS_Store
 *.pem
+
+# local MVP data store (orders, requests)
+/.data/
 
 # debug
 npm-debug.log*

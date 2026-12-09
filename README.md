@@ -20,6 +20,21 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## End-to-end tests
+
+Playwright covers the home hero, navbar, dialogs, responsive layout, and route shells.
+
+```bash
+bun run test:e2e
+bun run test:e2e:ui
+bun run test:e2e:headed
+bun run test:e2e:report
+```
+
+The suite targets [http://localhost:3000](http://localhost:3000), reuses a running dev server, and starts one if needed. The localhost origin is required for Next dev's HMR and client hydration; the loopback IP is treated as cross-origin. Playwright is pinned to `1.65.2`; on a fresh machine, install the browser with `bunx playwright install chromium`.
+
+CI runs the same suite via `.github/workflows/e2e.yml`.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
