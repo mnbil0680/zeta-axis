@@ -32,6 +32,10 @@
 # local MVP data store (orders, requests)
 /.data/
 
+# local dev console runtime state
+/.logs/
+/.run/
+
 # debug
 npm-debug.log*
 yarn-debug.log*

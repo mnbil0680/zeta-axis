@@ -1,17 +1,34 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Developer console
+
+The interactive console wraps the common server, dependency, quality, and cleanup commands:
+
+```bash
+./scripts/zetaaxis.sh
+# or
+bun run menu
+```
+
+Direct commands are also available, for example:
+
+```bash
+./scripts/zetaaxis.sh dev
+./scripts/zetaaxis.sh deps
+./scripts/zetaaxis.sh test
+./scripts/zetaaxis.sh e2e
+./scripts/zetaaxis.sh check
+./scripts/zetaaxis.sh help
+```
+
+Server output and task logs are written to `.logs/`; runtime state lives in `.run/`. Both directories are gitignored.
+
 ## Getting Started
 
 First, run the development server:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
