@@ -15,6 +15,8 @@ const eslintConfig = defineConfig([
     "playwright-report/**",
     "test-results/**",
     "blob-report/**",
+    // Local agent/skill tooling is not part of the app build.
+    ".opencode/**",
   ]),
 ]);
 
