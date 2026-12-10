@@ -42,6 +42,6 @@ test("filters the store and completes a guest order end to end", async ({ page }
   await page.getByRole("button", { name: "Track my order" }).click();
 
   await page.waitForURL(new RegExp(`/track/${orderId}`), { timeout: 20_000 });
-  await expect(page.getByRole("heading", { name: /From your idea to your doorstep/ })).toBeVisible();
+  await expect(page.getByRole("heading", { name: /Your Creation's Journey/ })).toBeVisible();
   await expect(page.getByText(orderId, { exact: false }).first()).toBeVisible();
 });

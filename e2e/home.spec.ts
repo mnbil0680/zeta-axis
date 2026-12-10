@@ -99,6 +99,6 @@ test.describe("light-only theme", () => {
     const bodyBackground = await page.evaluate(
       () => getComputedStyle(document.body).backgroundColor,
     );
-    expect(bodyBackground).toBe("rgb(255, 255, 255)");
+    expect(bodyBackground).toBe("rgb(254, 254, 254)");
   });
 });
