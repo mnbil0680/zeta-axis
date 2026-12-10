@@ -1,9 +1,12 @@
+import path from "node:path";
 import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 3000;
 // Use localhost rather than 127.0.0.1: Next dev treats the loopback IP as a
 // different origin and blocks its HMR client, which prevents hydration.
 const baseURL = process.env.PLAYWRIGHT_BASE_URL ?? `http://localhost:${PORT}`;
+// Keep test orders and service requests out of the developer's local data.
+const dataDir = process.env.ZETAAXIS_DATA_DIR ?? path.resolve(".data/e2e");
 
 export default defineConfig({
   testDir: "./e2e",
@@ -49,6 +52,9 @@ export default defineConfig({
         url: baseURL,
         reuseExistingServer: !process.env.CI,
         timeout: 120_000,
-        env: { NEXT_TELEMETRY_DISABLED: "1" },
+        env: {
+          NEXT_TELEMETRY_DISABLED: "1",
+          ZETAAXIS_DATA_DIR: dataDir,
+        },
       },
 });

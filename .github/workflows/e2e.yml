@@ -39,6 +39,15 @@ jobs:
       - name: Lint
         run: bun run lint
 
+      - name: Typecheck
+        run: bunx tsc --noEmit
+
+      - name: Unit tests with coverage
+        run: bun run test:coverage
+
+      - name: Production build
+        run: bun run build
+
       - name: E2E tests
         run: bun run test:e2e
 
