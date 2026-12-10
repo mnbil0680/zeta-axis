@@ -57,18 +57,12 @@ export interface OrderRepository {
   findForTracking(orderId: string): Promise<TrackedOrder | null>;
 }
 
-const STORE_PATH = path.join(process.cwd(), ".data", "orders.json");
+const DEFAULT_STORE_PATH = path.resolve(
+  process.env.ZETAAXIS_DATA_DIR ?? path.join(process.cwd(), ".data"),
+  "orders.json",
+);
 
 type StoredOrder = TrackedOrder;
-
-/** Serialises writes so two concurrent submits cannot clobber the JSON file. */
-let writeQueue: Promise<unknown> = Promise.resolve();
-
-function serialise<T>(task: () => Promise<T>): Promise<T> {
-  const run = writeQueue.then(task, task);
-  writeQueue = run.catch(() => undefined);
-  return run;
-}
 
 function seedOrders(): StoredOrder[] {
   const now = new Date();
@@ -124,9 +118,9 @@ function seedOrders(): StoredOrder[] {
   ];
 }
 
-async function readAll(): Promise<StoredOrder[]> {
+async function readAll(storePath: string): Promise<StoredOrder[]> {
   try {
-    const raw = await readFile(STORE_PATH, "utf8");
+    const raw = await readFile(storePath, "utf8");
     const parsed = JSON.parse(raw) as unknown;
     if (!Array.isArray(parsed)) return seedOrders();
     return parsed as StoredOrder[];
@@ -134,7 +128,7 @@ async function readAll(): Promise<StoredOrder[]> {
     const code = (error as NodeJS.ErrnoException)?.code;
     if (code === "ENOENT") {
       const seeded = seedOrders();
-      await persist(seeded);
+      await persist(storePath, seeded);
       return seeded;
     }
     console.error("[orders] could not read store:", error);
@@ -142,39 +136,52 @@ async function readAll(): Promise<StoredOrder[]> {
   }
 }
 
-async function persist(orders: StoredOrder[]): Promise<void> {
-  await mkdir(path.dirname(STORE_PATH), { recursive: true });
-  const tempPath = `${STORE_PATH}.${process.pid}.tmp`;
+async function persist(storePath: string, orders: StoredOrder[]): Promise<void> {
+  await mkdir(path.dirname(storePath), { recursive: true });
+  const tempPath = `${storePath}.${process.pid}.tmp`;
   await writeFile(tempPath, JSON.stringify(orders, null, 2), "utf8");
-  await rename(tempPath, STORE_PATH);
+  await rename(tempPath, storePath);
 }
 
-export const localOrderRepository: OrderRepository = {
-  async exists(orderId) {
-    const orders = await readAll();
-    return orders.some((order) => order.orderId === orderId);
-  },
+export function createFileOrderRepository(storePath: string): OrderRepository {
+  /** Serialises writes so two concurrent submits cannot clobber the JSON file. */
+  let writeQueue: Promise<unknown> = Promise.resolve();
 
-  async create(order) {
-    await serialise(async () => {
-      const orders = await readAll();
-      if (orders.some((entry) => entry.orderId === order.orderId)) return;
-      const tracked: TrackedOrder = {
-        ...order,
-        customer: { ...order.customer, phone: normalisePhone(order.customer.phone) },
-        status: "received",
-        timestamps: { received: order.createdAt },
-      };
-      orders.push(tracked);
-      await persist(orders);
-    });
-  },
+  function serialise<T>(task: () => Promise<T>): Promise<T> {
+    const run = writeQueue.then(task, task);
+    writeQueue = run.catch(() => undefined);
+    return run;
+  }
 
-  async findForTracking(orderId) {
-    const orders = await readAll();
-    return orders.find((order) => order.orderId === orderId) ?? null;
-  },
-};
+  return {
+    async exists(orderId) {
+      const orders = await readAll(storePath);
+      return orders.some((order) => order.orderId === orderId);
+    },
+
+    async create(order) {
+      await serialise(async () => {
+        const orders = await readAll(storePath);
+        if (orders.some((entry) => entry.orderId === order.orderId)) return;
+        const tracked: TrackedOrder = {
+          ...order,
+          customer: { ...order.customer, phone: normalisePhone(order.customer.phone) },
+          status: "received",
+          timestamps: { received: order.createdAt },
+        };
+        orders.push(tracked);
+        await persist(storePath, orders);
+      });
+    },
+
+    async findForTracking(orderId) {
+      const orders = await readAll(storePath);
+      return orders.find((order) => order.orderId === orderId) ?? null;
+    },
+  };
+}
+
+export const localOrderRepository = createFileOrderRepository(DEFAULT_STORE_PATH);
 
 /** Swappable seam: replace with a Google Sheets implementation (docs/04 §6.4). */
 export const orderRepository: OrderRepository = localOrderRepository;
