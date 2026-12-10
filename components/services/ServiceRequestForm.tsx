@@ -28,11 +28,12 @@ export function ServiceRequestForm({
   const errors = state?.status === "error" ? state.fieldErrors : undefined;
 
   useEffect(() => {
-    // Stamp the anti-bot fields in the DOM after mount so the server-rendered
-    // HTML stays deterministic and hydration never mismatches.
+    // Stamp the anti-bot fields after hydration so React's hydration pass
+    // cannot clear the uncontrolled hidden inputs.
+    if (!hydrated) return;
     if (submissionIdRef.current) submissionIdRef.current.value = window.crypto.randomUUID();
     if (openedAtRef.current) openedAtRef.current.value = String(Date.now());
-  }, []);
+  }, [hydrated]);
 
   if (state?.status === "success") {
     return (

@@ -72,7 +72,7 @@ export function ProductCard({
             Out of stock
           </span>
         ) : product.stockStatus === "low" ? (
-          <span className="absolute bottom-2 left-2 rounded-full bg-warning-bg px-2.5 py-1 text-[11px] font-semibold text-warning">
+          <span className="absolute bottom-2 left-2 rounded-full bg-warning-bg px-2.5 py-1 text-[11px] font-semibold text-warning-strong">
             Low stock
           </span>
         ) : null}

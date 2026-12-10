@@ -13,6 +13,7 @@ export function Rating({
   const rounded = Math.round(value);
   return (
     <span
+      role="img"
       className={cn("inline-flex items-center gap-1 text-xs font-medium text-muted", className)}
       aria-label={`Rated ${value} out of 5${count ? ` from ${count} reviews` : ""}`}
     >

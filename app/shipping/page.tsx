@@ -36,7 +36,12 @@ export default async function ShippingPage() {
           <h2 className="text-lg font-bold tracking-tight">Fees by governorate</h2>
           <p className="mt-1 text-sm text-muted">Fees are added at checkout.</p>
         </div>
-        <div className="max-h-[420px] overflow-y-auto">
+        <div
+          role="region"
+          aria-label="Shipping fees by governorate"
+          tabIndex={0}
+          className="max-h-[420px] overflow-y-auto focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/40"
+        >
           <table className="w-full text-left text-sm">
             <thead className="sticky top-0 bg-surface text-xs uppercase tracking-wide text-muted">
               <tr>

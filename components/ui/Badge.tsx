@@ -3,9 +3,9 @@ import type { StatusTone } from "@/lib/domain/status";
 
 const tones: Record<StatusTone, string> = {
   brand: "bg-brand-soft text-brand-700",
-  success: "bg-success-bg text-success",
+  success: "bg-success-bg text-success-strong",
   info: "bg-info-bg text-info",
-  warning: "bg-warning-bg text-warning",
+  warning: "bg-warning-bg text-warning-strong",
   danger: "bg-danger-bg text-danger",
 };
 

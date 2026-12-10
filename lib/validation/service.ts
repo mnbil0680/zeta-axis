@@ -10,7 +10,10 @@ export const ServiceRequestSchema = z.object({
   email: z
     .union([z.string().trim().email("Enter a valid email").max(120), z.literal("")])
     .optional(),
-  quantity: z.coerce.number().int().min(1).max(100000).optional(),
+  quantity: z.preprocess(
+    (value) => (value === "" || value === null ? undefined : value),
+    z.coerce.number().int().min(1).max(100000).optional(),
+  ),
   description: z
     .string()
     .trim()

@@ -65,10 +65,12 @@
   --color-navy-band: #241e58;
 
   --color-success: #2e9642;
+  --color-success-strong: #176b2c;
   --color-success-bg: #e4f2ee;
   --color-info: #2f6fed;
   --color-info-bg: #d2eafe;
   --color-warning: #e8860c;
+  --color-warning-strong: #8a4b00;
   --color-warning-bg: #fff1dc;
   --color-danger: #dc2f3f;
   --color-danger-bg: #fde7ea;
