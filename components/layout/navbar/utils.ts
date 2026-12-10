@@ -8,4 +8,4 @@ export function isActive(pathname: string, href: string) {
 }
 
 export const actionButtonClass =
-  "relative grid size-10 place-items-center rounded-full text-foreground transition-colors hover:bg-brand-soft hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40";
+  "relative grid size-9 place-items-center rounded-full text-foreground transition-colors hover:bg-brand-soft hover:text-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40";

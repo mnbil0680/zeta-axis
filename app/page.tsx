@@ -2,7 +2,6 @@ import { HeroSection } from "@/components/home/hero/HeroSection";
 import { CategoryStrip } from "@/components/home/CategoryStrip";
 import { ChannelBanners } from "@/components/home/ChannelBanners";
 import { TrendingSection } from "@/components/home/TrendingSection";
-import { JourneyBand } from "@/components/home/JourneyBand";
 import { getCategories, getFeaturedProducts } from "@/lib/data/catalog";
 
 export default async function Home() {
@@ -17,7 +16,6 @@ export default async function Home() {
       <CategoryStrip categories={categories} />
       <ChannelBanners />
       <TrendingSection products={featured} />
-      <JourneyBand />
     </main>
   );
 }

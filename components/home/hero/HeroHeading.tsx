@@ -4,12 +4,12 @@ export function HeroHeading() {
   return (
     <h1
       id="hero-heading"
-      className="max-w-[540px] text-[clamp(2.5rem,4.4vw,3.375rem)] font-bold leading-[1.04] tracking-[-0.042em] text-foreground"
+      className="max-w-[540px] text-[clamp(2.5rem,3.6vw,3.125rem)] font-extrabold leading-[1.04] tracking-[-0.025em] text-ink-950"
     >
       {heroHeading.lead}{" "}
       <span className="inline-block whitespace-nowrap">
         {heroHeading.tail}{" "}
-        <span className="relative inline-block bg-[linear-gradient(100deg,#7118E8_0%,#8B2BEF_46%,#4F7CF7_100%)] bg-clip-text text-transparent">
+        <span className="relative inline-block bg-[linear-gradient(90deg,#4C2BEA_0%,#9B3CF5_100%)] bg-clip-text text-transparent">
           {heroHeading.accent}
           <svg
             viewBox="0 0 148 12"

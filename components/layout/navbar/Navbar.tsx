@@ -54,13 +54,13 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
-      <div className="mx-auto flex h-16 w-full max-w-[1680px] items-center gap-2 px-4 sm:px-6 xl:gap-4 xl:px-8 2xl:px-14">
+      <div className="mx-auto flex h-[52px] w-full max-w-[1536px] items-center gap-2 px-4 sm:px-6 xl:gap-4 lg:px-8">
         <BrandLogo />
 
         <NavigationLinks className="hidden shrink-0 lg:flex" />
 
         <div className="ml-auto flex items-center gap-0.5 sm:gap-1">
-          <SearchBar className="nav-search-inline w-[320px] 2xl:w-[355px]" />
+          <SearchBar className="nav-search-inline w-[313px]" />
 
           <div ref={searchPopoverRef} className="nav-search-popover relative">
             <button

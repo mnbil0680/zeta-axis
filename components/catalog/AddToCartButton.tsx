@@ -74,9 +74,12 @@ export function AddToCartButton({
           description: [product.name, resolvedSize, resolvedColor].filter(Boolean).join(" · "),
         });
       }}
-      className={buttonStyles("secondary", sizePack, cn("w-full", className))}
+      className={cn(
+        "inline-flex h-7 w-full items-center justify-center gap-1.5 rounded-full border-[1.5px] border-brand-600 bg-white text-[12px] font-semibold text-brand-600 transition-colors hover:bg-brand-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+        className,
+      )}
     >
-      <ShoppingBag className="size-4" aria-hidden />
+      <ShoppingBag className="size-3.5" aria-hidden />
       {label}
     </button>
   );

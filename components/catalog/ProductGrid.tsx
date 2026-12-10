@@ -6,6 +6,7 @@ export function ProductGrid({
   products,
   showShop = false,
   showRating = false,
+  compact = false,
   columns = 4,
   priorityCount = 0,
   emptyTitle = "No products match your filters",
@@ -14,7 +15,8 @@ export function ProductGrid({
   products: Product[];
   showShop?: boolean;
   showRating?: boolean;
-  columns?: 3 | 4 | 5;
+  compact?: boolean;
+  columns?: 3 | 4 | 5 | 6;
   priorityCount?: number;
   emptyTitle?: string;
   emptyDescription?: string;
@@ -34,17 +36,20 @@ export function ProductGrid({
     columns === 3
       ? "sm:grid-cols-2 lg:grid-cols-3"
       : columns === 5
-        ? "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5"
-        : "sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
+        ? "sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
+        : columns === 6
+          ? "sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6"
+          : "sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4";
 
   return (
-    <div className={`grid grid-cols-1 gap-4 ${columnClass}`}>
+    <div className={`grid grid-cols-2 gap-3 ${columnClass}`}>
       {products.map((product, index) => (
         <ProductCard
           key={product.id}
           product={product}
           showShop={showShop}
           showRating={showRating}
+          compact={compact}
           priority={index < priorityCount}
         />
       ))}

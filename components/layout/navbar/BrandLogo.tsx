@@ -24,7 +24,7 @@ export function BrandLogo() {
           fill={`url(#${gradientId})`}
         />
       </svg>
-      <span className="text-[18px] font-bold tracking-[-0.02em] text-foreground sm:text-[19px]">
+      <span className="text-[22px] font-extrabold tracking-[-0.03em] text-foreground">
         ZetaAxis
       </span>
     </Link>

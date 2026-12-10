@@ -6,19 +6,20 @@
 :root {
   color-scheme: light;
 
-  --background: #ffffff;
-  --foreground: #10102f;
-  --muted: #55556b;
-  --border: #e8e7ef;
-  --surface: #fafafc;
-  --brand: #7118e8;
-  --brand-bright: #8b2bef;
-  --brand-soft: #f1e9ff;
+  /* Measured tokens from docs/05 §2. */
+  --background: #fefefe;
+  --foreground: #12143a;
+  --muted: #6b6e8f;
+  --border: #e7e3f5;
+  --surface: #fafafe;
+  --brand: #5622ea;
+  --brand-bright: #9212f2;
+  --brand-soft: #eee2fe;
   --brand-foreground: #ffffff;
-  --brand-blue: #3b82f6;
-  --lavender: #f5f0ff;
-  --navy-deep: #151032;
-  --profile: #11112f;
+  --brand-blue: #2f6fed;
+  --lavender: #f4f3fd;
+  --navy-deep: #0e122a;
+  --profile: #161642;
 }
 
 @theme inline {
@@ -35,44 +36,57 @@
   --color-lavender: var(--lavender);
   --color-navy-deep: var(--navy-deep);
   --color-profile: var(--profile);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-plus-jakarta);
   --font-mono: var(--font-geist-mono);
 }
 
-/* Design-system tokens from docs/01 §10. Additive to the tokens above. */
+/* Design-system tokens from docs/05 §2. */
 @theme {
   --color-brand-50: #f5f0ff;
-  --color-brand-100: #ede1fd;
-  --color-brand-200: #dcbbfd;
-  --color-brand-500: #7b4afb;
-  --color-brand-600: #6a2ff0;
-  --color-brand-700: #5521c9;
+  --color-brand-100: #eee2fe;
+  --color-brand-200: #ead6fe;
+  --color-brand-500: #662aee;
+  --color-brand-600: #5622ea;
+  --color-brand-700: #4e0ac6;
+  --color-accent: #9212f2;
 
-  --color-ink-950: #0e1030;
-  --color-ink-900: #17153c;
+  --color-ink-950: #0e122a;
+  --color-ink-900: #161642;
   --color-ink-700: #3b3d63;
   --color-ink-500: #6b6e8f;
   --color-line: #e7e3f5;
-  --color-canvas: #fcfcfd;
+  --color-card-line: #ece8f8;
+  --color-canvas: #fefefe;
+  --color-wash: #f4f3fd;
+  --color-wash-blue: #e8ecfe;
+  --color-navy-950: #0e122a;
+  --color-navy-900: #161642;
+  --color-navy-800: #1a1a4a;
+  --color-navy-band: #241e58;
 
-  --color-success: #1e9e57;
-  --color-success-bg: #e4f6ec;
+  --color-success: #2e9642;
+  --color-success-bg: #e4f2ee;
   --color-info: #2f6fed;
-  --color-info-bg: #e6eefe;
+  --color-info-bg: #d2eafe;
   --color-warning: #e8860c;
   --color-warning-bg: #fff1dc;
   --color-danger: #dc2f3f;
   --color-danger-bg: #fde7ea;
 
-  --shadow-card: 0 4px 20px rgb(60 30 140 / 0.08);
-  --shadow-float: 0 12px 32px rgb(60 30 140 / 0.16);
-  --shadow-glow: 0 0 24px rgb(123 74 251 / 0.35);
+  --radius-chip: 10px;
+  --radius-btn: 12px;
+  --radius-card: 18px;
+  --radius-panel: 24px;
+
+  --shadow-card: 0 2px 14px rgb(70 40 160 / 0.07);
+  --shadow-float: 0 12px 32px rgb(70 40 160 / 0.15);
+  --shadow-glow: 0 0 24px rgb(86 34 234 / 0.32);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-family: var(--font-plus-jakarta), Arial, Helvetica, sans-serif;
 }
 
 /*
