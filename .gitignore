@@ -1,7 +1,7 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
 # dependencies
-/node_modules
+node_modules/
 /.pnp
 .pnp.*
 .yarn/*
@@ -12,25 +12,34 @@
 
 # testing
 /coverage
+/client/coverage
+/server/coverage
 
 # playwright
 /playwright-report/
 /test-results/
 /blob-report/
+/client/playwright-report/
+/client/test-results/
+/client/blob-report/
 
 # next.js
 /.next/
+/client/.next/
 /out/
+/client/out/
 
 # production
 /build
+/server/dist
 
 # misc
 .DS_Store
 *.pem
 
-# local MVP data store (orders, requests)
+# local MVP data stores (orders, requests)
 /.data/
+/server/.data/
 
 # local dev console runtime state
 /.logs/
